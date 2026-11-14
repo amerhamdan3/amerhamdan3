@@ -2,8 +2,8 @@ import { CV_FILE, CAREER_START, basics } from '@/lib/resume'
 
 const spec = [
   { field: 'Based', value: `${basics.location.city}, ${basics.location.country}`, sub: 'Remote-friendly' },
-  { field: 'Open to', value: 'Senior full-stack · Tech lead', sub: 'AI-product · Architecture' },
-  { field: 'Core stack', value: 'TypeScript · Next.js · Node', sub: 'Laravel · PostgreSQL · GCP' },
+  { field: 'Open to', value: 'Senior full-stack · AI platform', sub: 'Tech lead · Architecture' },
+  { field: 'Core stack', value: 'Go · TypeScript · Next.js', sub: 'LLM gateways · RAG · PostgreSQL · GCP' },
   { field: 'Span', value: `${CAREER_START} — present`, sub: 'Ten years in production' },
 ]
 

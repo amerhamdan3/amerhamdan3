@@ -2,7 +2,7 @@
 
 # Amer Hamdan
 
-### Senior Full-Stack Engineer · Tech Lead · AI-Product Development
+### Senior Full-Stack & AI Platform Engineer · Tech Lead
 
 📍 Istanbul, Türkiye · 🌍 Remote-friendly
 
@@ -18,17 +18,30 @@
 ## 👋 About me
 
 Ten years of shipping and re-shipping production web systems: news platforms, global hiring
-marketplaces, a restaurant SaaS with 1,000+ active users. Most of the work is migration — taking
-something slow and legacy and rebuilding it without ever turning it off.
+marketplaces, a restaurant SaaS with 1,000+ active users. Lately mostly AI platform work: an
+intelligence platform whose pipeline clusters, extracts, and briefs with LLMs, an OpenAI-compatible
+gateway with six model providers behind one token, and a copilot with tools, memory, and retrieval.
 
-**Open to senior full-stack, tech lead, and AI-product roles — remote or Istanbul.**
+**Open to senior full-stack, AI platform, and tech lead roles — remote or Istanbul.**
 
 ---
 
 ## 🛠️ What I work with
 
+**AI**
+
+![LLM gateways](https://img.shields.io/badge/LLM_gateways-4B5563?style=flat-square)
+![RAG](https://img.shields.io/badge/RAG_·_pgvector_+_BM25-4B5563?style=flat-square)
+![Agents](https://img.shields.io/badge/Agents_&_copilots-4B5563?style=flat-square)
+![MCP](https://img.shields.io/badge/MCP-4B5563?style=flat-square)
+![Gemini](https://img.shields.io/badge/Gemini-4B5563?style=flat-square)
+![OpenAI](https://img.shields.io/badge/OpenAI-4B5563?style=flat-square)
+![Anthropic](https://img.shields.io/badge/Anthropic-4B5563?style=flat-square)
+![Claude Code](https://img.shields.io/badge/Claude_Code-4B5563?style=flat-square)
+
 **Backend**
 
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
@@ -63,8 +76,10 @@ something slow and legacy and rebuilding it without ever turning it off.
 ## 💼 Recent work
 
 **🏢 Senior Full-Stack Developer / Team Lead — ID8 Media** · Istanbul · 2023 – present<br>
-Raised project success rate 25% leading teams through five concurrent client builds. Improved
-software efficiency 15% for news agencies. Built large-scale global hiring platforms.
+Lead engineer on a large intelligence platform and its AI pipeline. Built an OpenAI-compatible LLM
+gateway routing six model providers behind one token, with hybrid RAG, metering, and billing, and a
+copilot with tool calling, memory, and deep research. Raised project success rate 25% leading teams
+through five concurrent client builds.
 
 **🤝 Web Lead — Multifaith Alliance** · New York (remote) · 2021 – present<br>
 Improved site performance 70% by rebuilding the platform with Next.js and Tailwind, migrating off

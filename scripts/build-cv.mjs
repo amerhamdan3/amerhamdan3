@@ -38,7 +38,7 @@ const TXT_FILE = 'Amer-Hamdan-CV.txt'
 
 // The PDF is held to two pages: a third page carrying only a few lines reads
 // worse than a full second one. The site and the text version carry everything.
-const PROJECTS_IN_PDF = 4
+const PROJECTS_IN_PDF = 3
 const EARLIER_BULLETS_IN_PDF = 1
 
 const PAGE = { size: 'A4', margin: 46 }
@@ -271,8 +271,9 @@ function buildPdf() {
   /* languages ------------------------------------------------------------- */
   // Spoken languages ride along as a final Skills row instead of taking their
   // own heading. That heading and its rule were the whole reason the CV spilled
-  // onto a third page.
-  room(26)
+  // onto a third page. It is a single line, so it needs far less room than a
+  // skill group that may wrap.
+  room(14)
   doc.moveDown(0.32)
   doc
     .font('Helvetica-Bold')
