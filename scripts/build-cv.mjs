@@ -36,16 +36,20 @@ const SIGNAL = '#36649C'
 const PDF_FILE = 'Amer-Hamdan-CV.pdf'
 const TXT_FILE = 'Amer-Hamdan-CV.txt'
 
-// The PDF is held to two pages: the two newest roles in full, the main
-// points of the others, and the first projects. The site and the text version carry everything.
+// Set for reading, not for cramming: the PDF runs to three pages. The site and
+// the text version carry every project and every bullet.
 const PROJECTS_IN_PDF = 3
 const EARLIER_BULLETS_IN_PDF = 1
-// By position, newest role first.
-const FEATURED_BULLETS_IN_PDF = [10, 7, 2, 2, 2, 2]
+// By position, newest role first: the two newest in full, three points for the rest.
+const FEATURED_BULLETS_IN_PDF = [10, 8, 3, 3, 3, 2]
 
-const PAGE = { size: 'A4', margin: 38 }
+const SIZE = { body: 10.5, meta: 9.5, role: 12.5, heading: 11 }
+const GAP = 2.4 // extra space between the lines of a paragraph or bullet
+const WORD = 0.4 // Helvetica's kerning closes the gap before T, V and Y; this opens it again
+
+const PAGE = { size: 'A4', margin: 46 }
 const WIDTH = 595.28 - PAGE.margin * 2
-const BOTTOM = 841.89 - PAGE.margin - 22 // leave room for the footer line
+const BOTTOM = 841.89 - PAGE.margin - 18 // leave room for the footer line
 
 const period = (w) => `${w.startYear} — ${w.endDate ? w.endYear : 'Present'}`
 
@@ -57,6 +61,9 @@ function buildPdf() {
     margin: PAGE.margin,
     bufferPages: true,
     pdfVersion: '1.7',
+    // Tagged: headings, paragraphs and lists are marked as such, so screen
+    // readers, applicant tracking systems and AI tools read it in order.
+    tagged: true,
     lang: 'en',
     displayTitle: true,
     info: {
@@ -76,6 +83,18 @@ function buildPdf() {
   doc.pipe(out)
 
   const left = PAGE.margin
+  const root = doc.struct('Document')
+  doc.addStructure(root)
+
+  /** Draw inside a tagged element: H1–H3, P, Link. */
+  const tag = (type, draw, parent = root) => parent.add(doc.struct(type, draw))
+
+  /** Lines and the footer carry no content, so readers are told to skip them. */
+  const decoration = (draw) => {
+    doc.markContent('Artifact', { type: 'Layout' })
+    draw()
+    doc.endMarkedContent()
+  }
 
   /** Start a new page when the next block would not fit. */
   const room = (needed) => {
@@ -85,201 +104,194 @@ function buildPdf() {
     }
   }
 
-  const rule = (color = RULE, y = doc.y) => {
-    doc.moveTo(left, y).lineTo(left + WIDTH, y).lineWidth(0.6).strokeColor(color).stroke()
-  }
-
-  // Keep characterSpacing tiny. Anything much above ~5% of the font size makes
-  // text extractors insert spaces between letters, and an ATS then fails to
-  // match the section name. "S U M M A R Y" is not a heading it recognises.
-  const heading = (text) => {
-    room(46)
-    doc.moveDown(0.85)
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.5)
-      .fillColor(SIGNAL)
-      .text(text.toUpperCase(), left, doc.y, { width: WIDTH, characterSpacing: 0.35 })
-    doc.moveDown(0.35)
-    rule()
-    doc.moveDown(0.55)
-  }
-
-  const para = (text, opts = {}) => {
-    const { font = 'Helvetica', size = 9.5, color = INK, gap = 1.6, width = WIDTH, x = left } = opts
-    doc.font(font).fontSize(size).fillColor(color)
-    const h = doc.heightOfString(text, { width, lineGap: gap })
-    room(h)
-    doc.text(text, x, doc.y, { width, lineGap: gap, ...(opts.link ? { link: opts.link } : {}) })
-  }
-
-  const bullet = (text) => {
-    const indent = 11
-    doc.font('Helvetica').fontSize(9.5).fillColor(INK)
-    const h = doc.heightOfString(text, { width: WIDTH - indent, lineGap: 1.6 })
-    room(h + 2)
+  const rule = (color = RULE) => {
     const y = doc.y
-    doc.font('Helvetica').fontSize(9.5).fillColor(SIGNAL).text('•', left, y, { width: indent })
-    doc
-      .font('Helvetica')
-      .fontSize(9.5)
-      .fillColor(INK)
-      .text(text, left + indent, y, { width: WIDTH - indent, lineGap: 1.6 })
-    doc.y = y + h + 1.5
+    decoration(() =>
+      doc.moveTo(left, y).lineTo(left + WIDTH, y).lineWidth(0.7).strokeColor(color).stroke()
+    )
+  }
+
+  const font = (name, size, color = INK) =>
+    doc.font(name === 'bold' ? 'Helvetica-Bold' : 'Helvetica').fontSize(size).fillColor(color)
+
+  const bodyOptions = (width = WIDTH) => ({ width, lineGap: GAP, wordSpacing: WORD })
+
+  const height = (text, width = WIDTH) => {
+    font('regular', SIZE.body)
+    return doc.heightOfString(text, bodyOptions(width))
+  }
+
+  const heading = (text) => {
+    doc.y += 15
+    room(80)
+    tag('H2', () =>
+      font('bold', SIZE.heading, SIGNAL).text(text, left, doc.y, { width: WIDTH, wordSpacing: WORD })
+    )
+    doc.y += 3
+    rule()
+    doc.y += 8
+  }
+
+  const para = (text) => {
+    room(height(text))
+    tag('P', () => font('regular', SIZE.body).text(text, left, doc.y, bodyOptions()))
+  }
+
+  const INDENT = 13
+  const bullets = (items) => {
+    const list = doc.struct('L')
+    root.add(list)
+    items.forEach((text) => {
+      const h = height(text, WIDTH - INDENT)
+      room(h)
+      const y = doc.y
+      const item = doc.struct('LI')
+      list.add(item)
+      tag('Lbl', () => font('regular', SIZE.body, SIGNAL).text('•', left, y, { width: INDENT }), item)
+      tag(
+        'LBody',
+        () => font('regular', SIZE.body).text(text, left + INDENT, y, bodyOptions(WIDTH - INDENT)),
+        item
+      )
+      item.end()
+      doc.y = y + h + 2
+    })
+    list.end()
+  }
+
+  const firstBullet = (w) => height(w.highlights[0], WIDTH - INDENT)
+
+  const role = (w, items, size) => {
+    room(42 + firstBullet(w))
+    tag('H3', () =>
+      font('bold', size).text(`${w.position}, ${w.name}`, left, doc.y, {
+        width: WIDTH,
+        wordSpacing: WORD,
+      })
+    )
+    doc.y += 2
+    tag('P', () =>
+      font('regular', SIZE.meta, SLATE).text(`${period(w)}  |  ${w.location}`, left, doc.y, {
+        width: WIDTH,
+        wordSpacing: WORD,
+      })
+    )
+    doc.y += 5
+    bullets(items)
   }
 
   /* header ---------------------------------------------------------------- */
   doc.y = PAGE.margin
-  doc
-    .font('Helvetica-Bold')
-    .fontSize(25)
-    .fillColor(INK)
-    .text(basics.name.toUpperCase(), left, doc.y, { width: WIDTH, characterSpacing: 0.6 })
-
-  doc.moveDown(0.28)
-  doc
-    .font('Helvetica-Bold')
-    .fontSize(9.5)
-    .fillColor(SIGNAL)
-    .text(basics.headline, left, doc.y, { width: WIDTH, characterSpacing: 0.5 })
-
-  doc.moveDown(0.6)
-
-  // Contact details on two deliberate lines — how to reach him, then where to
-  // read more. All six on one line only fits by shrinking the type below 7pt,
-  // which is too small to be worth it; two lines at a legible size is better.
-  const SEP = '   ·   '
-  const contactLines = [
-    [
-      { text: basics.email, link: `mailto:${basics.email}` },
-      { text: basics.phone, link: `tel:${basics.phoneRaw}` },
-      { text: `${basics.location.city}, ${basics.location.country}`, link: null },
-    ],
-    [
-      { text: 'amerhamdan.com', link: basics.url },
-      { text: 'github.com/amerhamdan3', link: 'https://github.com/amerhamdan3' },
-      { text: 'linkedin.com/in/amerhamdan3', link: 'https://www.linkedin.com/in/amerhamdan3/' },
-    ],
-  ]
-
-  // A `continued` run does not reliably leave doc.y past the line it drew, so
-  // each line is placed at an explicit y and the cursor advanced by hand.
-  contactLines.forEach((line) => {
-    doc.font('Helvetica').fontSize(8.6).fillColor(SLATE)
-    const y = doc.y
-    line.forEach((seg, i) => {
-      const opts = { continued: true, ...(seg.link ? { link: seg.link } : { link: null }) }
-      // Only the first segment positions itself; the rest ride the continued
-      // flow, or each one resets x and they stack on top of each other.
-      if (i === 0) doc.text(seg.text, left, y, { ...opts, width: WIDTH })
-      else doc.text(seg.text, opts)
-      if (i < line.length - 1) {
-        doc.fillColor(RULE).text(SEP, { continued: true, link: null }).fillColor(SLATE)
-      } else {
-        doc.text('', { link: null })
-      }
+  const top = doc.y
+  tag('H1', () => font('bold', 27).text(basics.name, left, top, { width: 320 }))
+  doc.y += 3
+  tag('P', () =>
+    font('bold', SIZE.body, SIGNAL).text(basics.headline, left, doc.y, {
+      width: 340,
+      wordSpacing: WORD,
     })
-    doc.y = y + doc.currentLineHeight() + 1.5
-  })
+  )
+  const afterName = doc.y
 
-  doc.moveDown(0.7)
+  // The button: a link to the live site, where the full CV and projects are.
+  const button = { w: 142, h: 40, x: left + WIDTH - 142, y: top + 2 }
+  decoration(() => doc.roundedRect(button.x, button.y, button.w, button.h, 5).fill(SIGNAL))
+  tag('Link', () => {
+    font('bold', 11, '#FFFFFF').text('Visit my website', button.x, button.y + 8, {
+      width: button.w,
+      align: 'center',
+    })
+    font('regular', 9.5, '#FFFFFF').text('amerhamdan.com', button.x, button.y + 22, {
+      width: button.w,
+      align: 'center',
+    })
+  })
+  doc.link(button.x, button.y, button.w, button.h, basics.url)
+
+  /* contact --------------------------------------------------------------- */
+  // Labelled, one item per cell, so nobody has to guess what a string is.
+  doc.y = afterName + 12
+  const contacts = [
+    ['Email', basics.email, `mailto:${basics.email}`],
+    ['Phone', basics.phone, `tel:${basics.phoneRaw}`],
+    ['Location', `${basics.location.city}, ${basics.location.country}`],
+    ['Website', 'amerhamdan.com', basics.url],
+    ['GitHub', 'github.com/amerhamdan3', 'https://github.com/amerhamdan3'],
+    ['LinkedIn', 'linkedin.com/in/amerhamdan3', 'https://www.linkedin.com/in/amerhamdan3/'],
+  ]
+  const contactTop = doc.y
+  contacts.forEach(([label, value, link], i) => {
+    const x = left + (i % 2) * (WIDTH / 2)
+    const y = contactTop + Math.floor(i / 2) * 16
+    tag('P', () => {
+      font('bold', SIZE.meta).text(`${label}: `, x, y, { continued: true, width: WIDTH / 2 })
+      font('regular', SIZE.meta, link ? SIGNAL : INK).text(value, { link: link ?? null })
+    })
+  })
+  doc.y = contactTop + 3 * 16 + 4
   rule(SIGNAL)
 
   /* summary --------------------------------------------------------------- */
   heading('Summary')
-  para(basics.summary, { size: 9.5, gap: 2 })
+  para(basics.summary)
 
   /* experience ------------------------------------------------------------ */
   heading('Experience')
   featured.forEach((w, i) => {
-    room(64)
-    if (i > 0) doc.moveDown(0.7)
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(11)
-      .fillColor(INK)
-      .text(w.position, left, doc.y, { width: WIDTH })
-    doc.moveDown(0.12)
-    doc
-      .font('Helvetica')
-      .fontSize(9)
-      .fillColor(SLATE)
-      .text(`${w.name}  ·  ${w.location}  ·  ${period(w)}`, left, doc.y, { width: WIDTH })
-    doc.moveDown(0.4)
-    w.highlights.slice(0, FEATURED_BULLETS_IN_PDF[i] ?? 2).forEach(bullet)
+    if (i > 0) doc.y += 11
+    role(w, w.highlights.slice(0, FEATURED_BULLETS_IN_PDF[i] ?? 2), SIZE.role)
   })
 
   /* earlier experience ---------------------------------------------------- */
   heading('Earlier experience')
   earlier.forEach((w, i) => {
-    room(34)
-    if (i > 0) doc.moveDown(0.45)
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(9.5)
-      .fillColor(INK)
-      .text(`${w.position}, ${w.name}`, left, doc.y, { width: WIDTH, continued: true })
-    doc
-      .font('Helvetica')
-      .fontSize(9)
-      .fillColor(SLATE)
-      .text(`  ·  ${w.location}  ·  ${period(w)}`)
-    doc.moveDown(0.2)
-    w.highlights.slice(0, EARLIER_BULLETS_IN_PDF).forEach(bullet)
+    if (i > 0) doc.y += 9
+    role(w, w.highlights.slice(0, EARLIER_BULLETS_IN_PDF), 11.5)
   })
 
   /* selected projects ----------------------------------------------------- */
   heading('Selected projects')
   projects.slice(0, PROJECTS_IN_PDF).forEach((p, i) => {
-    room(40)
-    if (i > 0) doc.moveDown(0.45)
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(9.5)
-      .fillColor(INK)
-      .text(p.name, left, doc.y, { width: WIDTH, continued: true, ...(p.url ? { link: p.url } : {}) })
+    if (i > 0) doc.y += 10
+    const stack = `Built with: ${p.keywords.join(', ')}`
+    room(34 + height(p.description) + height(stack))
+    tag('H3', () =>
+      font('bold', 11.5).text(p.name, left, doc.y, {
+        width: WIDTH,
+        wordSpacing: WORD,
+        ...(p.url ? { link: p.url } : {}),
+      })
+    )
+    doc.y += 2
     const meta = [p.org === p.name ? null : p.org, p.period, p.outcome].filter(Boolean)
-    doc
-      .font('Helvetica')
-      .fontSize(9)
-      .fillColor(SLATE)
-      .text(`  ·  ${meta.join('  ·  ')}`, { link: null })
-    doc.moveDown(0.18)
-    para(`${p.description} Stack: ${p.keywords.join(', ')}.`, { size: 9, color: INK })
+    tag('P', () =>
+      font('regular', SIZE.meta, SLATE).text(meta.join('  |  '), left, doc.y, {
+        width: WIDTH,
+        link: null,
+        wordSpacing: WORD,
+      })
+    )
+    doc.y += 4
+    para(p.description)
+    tag('P', () =>
+      font('regular', SIZE.meta, SLATE).text(stack, left, doc.y, { width: WIDTH, lineGap: 2, wordSpacing: WORD })
+    )
   })
 
   /* skills ---------------------------------------------------------------- */
   heading('Skills')
-  // One flowing paragraph per group, so wrapped lines return to the left margin
-  // instead of hanging under the label.
-  skills.forEach((group, i) => {
-    room(26)
-    if (i > 0) doc.moveDown(0.32)
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(9.5)
-      .fillColor(INK)
-      .text(`${group.name}:  `, left, doc.y, { width: WIDTH, continued: true, lineGap: 1.6 })
-    doc.font('Helvetica').fontSize(9.5).fillColor(INK).text(group.keywords.join(', '), { lineGap: 1.6 })
-  })
+  const row = (label, value) => {
+    room(height(`${label}: ${value}`) + 4)
+    tag('P', () => {
+      font('bold', SIZE.body).text(`${label}: `, left, doc.y, { ...bodyOptions(), continued: true })
+      font('regular', SIZE.body).text(value, bodyOptions())
+    })
+    doc.y += 4
+  }
+  skills.forEach((group) => row(group.name, group.keywords.join(', ')))
+  row('Spoken languages', languages.map((l) => `${l.language} (${l.fluency})`).join(', '))
 
-  /* languages ------------------------------------------------------------- */
-  // Spoken languages ride along as a final Skills row instead of taking their
-  // own heading. That heading and its rule were the whole reason the CV spilled
-  // onto a third page. It is a single line, so it needs far less room than a
-  // skill group that may wrap.
-  room(14)
-  doc.moveDown(0.32)
-  doc
-    .font('Helvetica-Bold')
-    .fontSize(9.5)
-    .fillColor(INK)
-    .text('Spoken languages:  ', left, doc.y, { width: WIDTH, continued: true, lineGap: 1.6 })
-  doc
-    .font('Helvetica')
-    .fontSize(9.5)
-    .fillColor(INK)
-    .text(languages.map((l) => `${l.language} (${l.fluency})`).join(', '), { lineGap: 1.6 })
+  root.end()
 
   /* footers --------------------------------------------------------------- */
   const range = doc.bufferedPageRange()
@@ -288,17 +300,19 @@ function buildPdf() {
     // Drawing below the bottom margin would make pdfkit append a fresh page,
     // so drop the margin for the duration of the footer.
     doc.page.margins.bottom = 0
-    const y = 841.89 - PAGE.margin + 4
-    doc.moveTo(left, y - 8).lineTo(left + WIDTH, y - 8).lineWidth(0.6).strokeColor(RULE).stroke()
-    doc.font('Helvetica').fontSize(7.5).fillColor(SLATE)
-    doc.text(`${basics.name}  ·  ${basics.email}  ·  ${basics.url}`, left, y, {
-      width: WIDTH / 2,
-      lineBreak: false,
-    })
-    doc.text(`Page ${i + 1} of ${range.count}`, left + WIDTH / 2, y, {
-      width: WIDTH / 2,
-      align: 'right',
-      lineBreak: false,
+    const y = 841.89 - PAGE.margin + 6
+    decoration(() => {
+      doc.moveTo(left, y - 8).lineTo(left + WIDTH, y - 8).lineWidth(0.6).strokeColor(RULE).stroke()
+      font('regular', 8.5, SLATE)
+      doc.text(`${basics.name}  |  ${basics.email}  |  amerhamdan.com`, left, y, {
+        width: WIDTH * 0.75,
+        lineBreak: false,
+      })
+      doc.text(`Page ${i + 1} of ${range.count}`, left + WIDTH * 0.75, y, {
+        width: WIDTH * 0.25,
+        align: 'right',
+        lineBreak: false,
+      })
     })
   }
 
