@@ -4,135 +4,152 @@ amer.m.hamdan@gmail.com | +90 553 327 11 00 | Istanbul, Türkiye | https://amerh
 
 SUMMARY
 =======
-Senior full-stack and AI platform engineer and team lead with ten years building production web platforms across intelligence, news, recruitment, and commerce. Currently lead engineer on a multi-product platform written in Go and TypeScript: an LLM pipeline that turns news and social feeds into narratives, entities, events, and bilingual briefings; an OpenAI-compatible gateway routing six model providers with hybrid retrieval, translation, and per-token billing; and a copilot with tool calling, memory, and deep research — all over PostgreSQL, deployed to GKE and Cloud Run. Works agent-first day to day, running teams of Claude Code agents alongside Cursor, Codex, and Gemini CLI. Earlier work was mostly legacy migration: PHP to Laravel, WordPress to Next.js, with measurable gains in performance and engagement each time.
+Full-stack engineer and team lead with ten years of experience building websites and web platforms for news, recruitment, e-commerce, and government clients. I work mainly with Go, TypeScript, Next.js, and PostgreSQL. At One Studio I lead the development of a news and social media intelligence platform for a government client, including its AI features: article summaries, daily briefings, and an assistant that answers questions from the platform's own data. Before that I led the development team at ID8 Media and rebuilt the website of Orient News. I use AI coding tools such as Claude Code every day.
 
 EXPERIENCE
 ==========
 
+Lead Product Engineer
+One Studio | Istanbul, Türkiye (remote) | 2026 — Present
+- Lead the development of a platform that collects news and social media posts for a government client and shows them in one Arabic and English dashboard, with alerts, events, and profiles of people and organisations.
+- Built the part that groups articles about the same topic, picks out the people, places, and events in them, and writes short summaries and daily briefings with AI.
+- Built an AI assistant inside the platform. Users ask a question, attach a PDF if needed, and get an answer with links to the sources. An automatic check tests the quality of its answers.
+- Worked with the team on a shared AI gateway that connects our products to OpenAI, Gemini, Anthropic, and other providers, and tracks the usage and cost of each one.
+- Built an API that lets the client's other systems read and update the platform's data, with a check before anything is published and a way to undo it.
+- Manage the servers and releases on Google Cloud with Terraform, including database changes.
+- Added features to the studio's internal system: AI cost tracking, project status pages, approvals, and attendance.
+
 Senior Full-Stack Developer / Team Lead
-ID8 Media | Istanbul, Türkiye | 2023 — Present
-- Lead engineer on a large intelligence platform: Go services behind GraphQL, REST, and WebSocket APIs over PostgreSQL, with a bilingual Arabic/English Next.js dashboard.
-- Built its AI pipeline: embedding-based clustering of articles into narratives, entity and event extraction, theme scoring, and LLM-written bilingual briefings, run as database-driven workflow steps.
-- Built an OpenAI-compatible LLM gateway routing six model providers behind a single token, with per-token metering, billing, spend limits, translation, and hybrid retrieval on pgvector and BM25.
-- Shipped an in-product copilot with tool calling, memory, file attachments (PDF, OCR), and deep research, plus a quality checker that scores its answers with an LLM judge against a golden question set.
-- Raised project success rate 25% by leading development teams through 5 complex, concurrent client builds.
-- Improved software efficiency 15% for news agencies by engineering tailored publishing and content-delivery solutions.
-- Own the delivery pipeline across clients: architecture, code review, Terraform-managed GKE and Cloud Run deploys, and post-launch performance.
+ID8 Media | Istanbul, Türkiye | 2023 — 2026
+- Led the development team on five client projects running at the same time: planning, code review, and releases.
+- Built dashboards that collect posts from X, Instagram, and Facebook every hour and show what people are talking about and how they feel about it.
+- Built YOHO Works, a hiring platform where companies post jobs in several regions and candidates search and apply.
+- Built Marasid, an Arabic and English publishing site where each language team manages its own content.
+- Built bluHub: a public website, an admin panel, and a jobs portal that the client's staff update themselves.
+- Worked on Reson8, a media platform with client and admin panels and a live election results API.
 
 Web Lead & Site Administrator
 Multifaith Alliance | New York, United States (remote) | 2021 — Present
-- Improved site performance 70% by rebuilding the entire site with Next.js and Tailwind CSS.
-- Migrated a legacy WordPress installation to a fully custom modern stack with no loss of content or search ranking.
-- Built dynamic page types and a reusable component system the non-profit's staff can extend without a developer.
-- Reworked SEO structure, page-load speed, responsive behaviour, and production deployment.
+- Rebuilt the website with Next.js and Tailwind CSS. It now loads about 70% faster.
+- Moved all the content from WordPress without losing pages or search rankings.
+- Built page templates that the staff use to create new pages without a developer.
+- Look after the site day to day: updates, speed, SEO, and hosting.
 
 Founder & CEO
 Amenu (SaaS) | Global | 2020 — Present
-- Grew to 1,000+ active users, demonstrating real market adoption without a sales team.
-- Shipped three major versions, each iterating on features, onboarding, and performance from live usage data.
-- Built and run the full stack independently — product, front end, back end, billing, infrastructure, and support.
+- Built the whole product alone: design, website, admin panel, backend, and billing.
+- More than 1,000 users have used it to create and manage their menus.
+- Released three major versions based on how restaurants used it.
+- Handle customer support and the servers.
 
 Head of Developers Team
 Orient News | Dubai, United Arab Emirates | 2021 — 2023
-- Increased user engagement 30% by leading the development of a new website for a major news agency.
-- Boosted platform performance 30% by migrating the newsroom from native PHP to Laravel.
-- Built and led the development team from scratch, setting review standards and release process.
-- Owned the SEO strategy and content architecture, growing organic traffic and improving Core Web Vitals.
+- Led the launch of the new website, which increased user engagement by 30%.
+- Moved the newsroom system from old PHP code to Laravel while the team kept publishing. The site became about 30% faster.
+- Hired and led the development team, and set up code review and the release process.
+- Planned the site's SEO and how its content is organised.
 
 Head of Developers
 Alpha Creative Agency | Istanbul, Türkiye | 2016 — 2021
-- Delivered 21+ production websites across client industries.
-- Led the programming team day to day, from scoping through delivery and handover.
-- Designed and implemented admin panels and front-end interfaces for clients with no in-house technical staff.
+- Delivered more than 21 websites for clients in different industries.
+- Managed the programming team from planning with the client to handover.
+- Built admin panels so that clients could update their websites themselves.
 
 SEO & Technical Consultant
 Freelance | Global | 2020 — Present
-- Delivered comprehensive site status analyses for 100 clients, translating audits into ranked action lists.
-- Improved client execution efficiency 15% by replacing vague audit reports with prioritised, detailed to-do lists.
-- Ongoing technical and on-page SEO work: crawlability, structure, speed, and search visibility.
+- Reviewed around 100 client websites and gave each owner a clear list of what to fix first.
+- Fix technical and on-page SEO problems: page speed, structure, and pages that search engines cannot read.
 
 Senior Consultant
 Inhouse Global | Istanbul, Türkiye | 2020 — 2021
-- Increased user engagement 30% by developing a fully functional website from scratch.
-- Managed network infrastructure and server requirements alongside the application itself.
-- Maintained the site, resolved production issues, and trained internal users on the system.
+- Built the company website from scratch, which increased user engagement by 30%.
+- Managed the network and the servers.
+- Fixed problems on the live site and trained the staff to use it.
 
 Full-Stack Web Developer
 Job2Go Recruitment Agency | Wales, United Kingdom | 2019 — 2020
-- Reduced downtime 30% by defining the site roadmap and establishing robust server infrastructure.
-- Increased production efficiency 15% by introducing the tooling and systems the team was missing.
-- Contributed to hiring and onboarding new team members as the company scaled.
+- Planned the website and set up its servers, which reduced downtime by 30%.
+- Set up the tools the development team needed for its daily work.
+- Helped hire and train new team members.
 
 Full-Stack Web Developer
 Questionnaire Connect | United States (remote) | 2018 — 2019
-- Increased survey response rate 35% by developing a purpose-built web application for Questionnaire Connect®.
-- Cut roughly $20,000 from feedback-collection costs by distributing 5,000 surveys online instead of on paper.
-- Improved how providers collect, store, and analyse patient treatment feedback.
+- Built a web app for patient surveys that raised the response rate by 35%.
+- Replaced 5,000 paper surveys with online ones, saving about $20,000.
+- Built the pages where providers read and compare patient feedback.
 
 SELECTED PROJECTS
 =================
 
-AI intelligence platform (ID8 Media, 2026 — Present) — LLM pipeline and copilot in production
-An intelligence product that collects news and social feeds and turns them into alerts, narratives, events, entity networks, and briefings for analysts, in Arabic and English, with a copilot that answers questions over the same data.
-Stack: Go, Next.js, PostgreSQL, pgvector, Embeddings, LLM pipelines, Copilot, NATS
+Intelligence platform for a government client (One Studio, 2026 — Present) — Live and used by the client
+A platform that collects news and social media posts and helps analysts follow what matters: alerts, main topics, events, the people and organisations involved, and daily briefings, in Arabic and English.
+Stack: Go, Next.js, TypeScript, PostgreSQL, pgvector, GraphQL, Google Cloud
 
-LLM gateway (ID8 Media, 2026 — Present) — Six providers behind one token
-An OpenAI-compatible, stream-first AI gateway that sits between model providers and the products that use them. Products hold one gateway token; provider keys, routing, metering, and billing live in the gateway.
+AI gateway (One Studio, 2026 — Present) — Six AI providers, one key
+One service that connects our products to several AI providers. Each product uses a single key, and the provider keys, limits, and costs are managed in one place.
 Stack: Go, OpenAI-compatible API, RAG, pgvector, BM25, MCP, SSE, OpenTelemetry
 
-Maestro (Independent, 2026 — Present) — Autonomous agent pipeline, Arabic-first
-An autonomous AI social-media agency for the Arabic market. Agents research, plan, write, and schedule a brand's output end to end, with a human approving rather than authoring.
-Stack: TypeScript, AI agents, LLM orchestration, PostgreSQL, Next.js, RTL
+Newsera (Independent, 2026 — Present) — Demo being tested by its first users
+An Arabic and English news app. It collects reports from verified news outlets and shows each event once, with the coverage from every outlet inside it, in time order.
+Stack: Go, React Native, Expo, TypeScript, PostgreSQL
 
-Medhat Pasha (Independent, 2026 — Present) — Multi-tenant commerce SaaS, built solo
-Multi-tenant e-commerce platform for the Syrian market — a single engine powering unlimited Arabic storefronts, built for merchants with no technical staff and tuned for slow connections.
-Stack: TypeScript, Next.js, Express, Multi-tenant, Monorepo, RTL
-
-Social listening dashboards (ID8 Media, 2025 — 2026) — Hourly ingestion across three platforms
-Media-monitoring dashboards that ingest X, Instagram, and Facebook and surface sentiment, trending topics, and emerging hashtags for communications teams.
-Stack: Next.js, TypeScript, Firebase, Sentiment analysis, Cloud Scheduler
-
-Social API engine simulator (ID8 Media, 2025) — Unblocked front-end work with no live feed
-A generator that produces realistic social posts, usernames, metrics, and timestamps from Gemini, so dashboards and pipelines could be built and demoed before any live data existed.
-Stack: Next.js, TypeScript, Gemini, Firebase, shadcn/ui
-
-YOHO Works (ID8 Media, 2025) — Front end and API, ~200 commits
-Global hiring platform covering multi-region job data, employer workflows, and candidate matching, delivered as a Next.js front end against a TypeScript API.
-Stack: Next.js, TypeScript, Node.js, REST APIs
-
-Reson8 (ID8 Media, 2023 — Present) — Six repositories, front to back
-Media platform spanning a client panel, admin tooling, an elections API, and serverless functions, later re-architected onto Go with its own database and message bus.
-Stack: TypeScript, Go, Next.js, Firebase, PHP
-
-bluHub (ID8 Media, 2024 — 2025) — Five surfaces on one content backend
-Multi-surface platform for an organisation: public site, a Strapi-backed CMS its staff run themselves, an admin panel, a REST API, and a separate jobs portal.
-Stack: Next.js, TypeScript, Strapi, Node.js, CMS
-
-Cuties Baby Store (Independent, 2026 — Present) — Live storefront plus social publishing
-Arabic-first online store for baby and infant products, serving Damascus and the wider Syrian market, with a connected social layer that publishes straight to Facebook and Instagram.
+Cuties Baby Store (Independent, 2026 — Present) — Live online store
+An online store for baby products in Damascus and the rest of Syria, in Arabic. It also publishes products to Facebook and Instagram.
 Stack: Next.js, TypeScript, Meta API, PM2, GA4, RTL
 
-Marasid (ID8 Media, 2024 — 2025) — Two languages, two editorial workflows
-Bilingual Arabic and English publication platform: a Next.js front end over Strapi, with a separate CMS instance per language so each editorial team works independently.
+Maestro (Independent, 2026 — Present) — Arabic social media assistant
+A tool that plans, writes, and schedules social media content for Arabic brands using AI. A person approves the posts before they go out.
+Stack: TypeScript, AI agents, LLM orchestration, PostgreSQL, Next.js, RTL
+
+Medhat Pasha (Independent, 2026 — Present) — Online stores on one shared system
+An e-commerce platform for the Syrian market. Each merchant gets their own Arabic online store on the same system, made for shop owners with no technical staff and for slow internet connections.
+Stack: TypeScript, Next.js, Express, Multi-tenant, Monorepo, RTL
+
+Studio internal system (One Studio, 2026 — Present) — Internal tool for the whole studio
+The internal system the studio uses to run its projects: tasks, team updates, AI costs, approvals, and attendance in one place.
+Stack: Go, TypeScript, React, PostgreSQL, AI agents
+
+Social listening dashboards (ID8 Media, 2025 — 2026) — Updated every hour from three platforms
+Dashboards that follow X, Instagram, and Facebook for communications teams: what people are talking about, how they feel about it, and which hashtags are growing.
+Stack: Next.js, TypeScript, Firebase, Sentiment analysis, Cloud Scheduler
+
+Social API engine simulator (ID8 Media, 2025) — Sample data for building and demos
+A tool that creates realistic sample posts, users, and numbers, so the team could build and show dashboards before the real data was ready.
+Stack: Next.js, TypeScript, Gemini, Firebase, shadcn/ui
+
+YOHO Works (ID8 Media, 2025) — Website and API
+A hiring platform where companies post jobs in several regions and candidates search and apply.
+Stack: Next.js, TypeScript, Node.js, REST APIs
+
+Reson8 (ID8 Media, 2023 — 2026) — Client panel, admin panel, and API
+A media platform with a client panel, an admin panel, and an API for live election results. I later helped rebuild its backend in Go.
+Stack: TypeScript, Go, Next.js, Firebase, PHP
+
+bluHub (ID8 Media, 2024 — 2025) — Website, admin panel, and jobs portal
+A public website, an admin panel, and a jobs portal for one organisation, all managed by its own staff.
+Stack: Next.js, TypeScript, Strapi, Node.js, CMS
+
+Marasid (ID8 Media, 2024 — 2025) — Arabic and English editions
+An Arabic and English publishing site. Each language has its own content system, so each editorial team works on its own.
 Stack: Next.js, TypeScript, Strapi, Bilingual, RTL
 
-Notification Forwarder (Open source, 2026) — Public repository, no hardcoded secrets
-A self-hosted Android app that forwards your own phone's SMS, call events, and app notifications to a Telegram chat you control — for reading a spare, travel, or backup device without picking it up.
+Notification Forwarder (Open source, 2026) — Free and open source
+An Android app that sends your phone's SMS, calls, and app notifications to your own Telegram chat, useful for a second or travel phone.
 Stack: Java, Android, Telegram API, Open source
 
-Orient News Platform (Orient News, 2021 — 2023) — +30% engagement · +30% platform performance
-Full digital transformation of a regional news agency: legacy native PHP rebuilt on Laravel, then a Next.js front end on top for speed and search.
+Orient News Platform (Orient News, 2021 — 2023) — 30% more engagement, 30% faster
+The new website and publishing system of a regional news agency, moved from old PHP code to Laravel with a Next.js website on top.
 Stack: Laravel, PHP, Next.js, React, SEO
 
-Multifaith Alliance (Multifaith Alliance, 2021 — Present) — +70% site performance
-Complete rebuild of a US non-profit's public platform, moving from WordPress to a custom Next.js and Tailwind stack with a reusable component system.
+Multifaith Alliance (Multifaith Alliance, 2021 — Present) — About 70% faster
+The new website of a US non-profit, moved from WordPress to Next.js and Tailwind CSS.
 Stack: Next.js, Tailwind CSS, TypeScript, Migration, SEO
 
 SKILLS
 ======
 Languages: TypeScript, JavaScript, Go, PHP, Python, SQL, Java
-AI engineering: LLM gateway architecture, OpenAI-compatible APIs, Multi-provider routing (OpenAI, Anthropic, Gemini, Grok, Perplexity, Ollama), Agent & multi-agent orchestration, Copilots with memory, Deep research agents, Model Context Protocol (MCP), Hybrid RAG (pgvector HNSW + BM25), Embeddings & clustering, Structured outputs & tool calling, Streaming responses (SSE), LLM workflow pipelines, Prompt engineering, LLM-as-judge evaluation & golden sets, Token metering, spend limits & cost control, LLM observability (OpenTelemetry), Sentiment, entity & event extraction, OCR (Tesseract), Machine translation
-AI-assisted delivery: Claude Code, Cursor, OpenAI Codex, Gemini CLI, Antigravity CLI, MCP servers, Coding-agent teams (subagents, skills), Agent-assisted refactoring & review, Spec-driven development, Repo conventions for coding agents
+AI: OpenAI, Anthropic, and Gemini APIs, AI assistants and agents, Document search (RAG), pgvector, MCP, Prompt writing, Answer quality testing, Usage and cost tracking, Text classification, OCR, Translation
+AI coding tools: Claude Code, Cursor, OpenAI Codex, Gemini CLI
 Backend: Node.js, Express.js, Go (Cobra), Laravel (PHP), Strapi, REST API design, GraphQL, WebSockets, NATS, Authentication, Role & permission systems, Caching
 Frontend: React, Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Material UI, Responsive design, Bilingual EN/AR & RTL, Accessible layouts, UI/UX
 Data: PostgreSQL, MySQL, MongoDB, Firestore, Prisma ORM, pgvector, Schema design, Migrations

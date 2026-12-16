@@ -17,10 +17,9 @@
 
 ## 👋 About me
 
-Ten years of shipping and re-shipping production web systems: news platforms, global hiring
-marketplaces, a restaurant SaaS with 1,000+ active users. Lately mostly AI platform work: an
-intelligence platform whose pipeline clusters, extracts, and briefs with LLMs, an OpenAI-compatible
-gateway with six model providers behind one token, and a copilot with tools, memory, and retrieval.
+I have been building web products for ten years: news websites, hiring platforms, online stores, and
+Amenu, a digital menu service for restaurants. Today I am Lead Product Engineer at One Studio, where I
+lead the development of a news and social media intelligence platform for a government client.
 
 **Open to senior full-stack, AI platform, and tech lead roles — remote or Istanbul.**
 
@@ -75,23 +74,22 @@ gateway with six model providers behind one token, and a copilot with tools, mem
 
 ## 💼 Recent work
 
-**🏢 Senior Full-Stack Developer / Team Lead — ID8 Media** · Istanbul · 2023 – present<br>
-Lead engineer on a large intelligence platform and its AI pipeline. Built an OpenAI-compatible LLM
-gateway routing six model providers behind one token, with hybrid RAG, metering, and billing, and a
-copilot with tool calling, memory, and deep research. Raised project success rate 25% leading teams
-through five concurrent client builds.
+**🚀 Lead Product Engineer — One Studio** · Istanbul (remote) · 2026 – present<br>
+Leading the development of a platform that collects news and social media posts for a government client
+and shows them in one Arabic and English dashboard, with AI summaries, daily briefings, and an assistant
+that answers questions.
+
+**🏢 Senior Full-Stack Developer / Team Lead — ID8 Media** · Istanbul · 2023 – 2026<br>
+Led the development team on client websites, social media dashboards, and hiring platforms.
 
 **🤝 Web Lead — Multifaith Alliance** · New York (remote) · 2021 – present<br>
-Improved site performance 70% by rebuilding the platform with Next.js and Tailwind, migrating off
-WordPress with no loss of content or search ranking.
+Rebuilt the website with Next.js and Tailwind, moved it from WordPress, and made it about 70% faster.
 
 **🍽️ Founder — Amenu** · 2020 – present<br>
-Menu-management SaaS for restaurants, built solo end to end. Three shipped versions, 1,000+ active
-users, no sales team.
+Digital menu service for restaurants, built and run alone. More than 1,000 users.
 
 **📰 Head of Developers Team — Orient News** · Dubai · 2021 – 2023<br>
-Increased engagement 30% and platform performance 30% by migrating a major news agency from native
-PHP to Laravel. Built and led the engineering team from scratch.
+Led the team that rebuilt the website of a regional news agency and moved it from old PHP code to Laravel.
 
 **[Full history →](https://amerhamdan.com/cv)**
 
