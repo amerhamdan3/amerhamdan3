@@ -23,7 +23,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
 const resume = JSON.parse(fs.readFileSync(path.join(root, 'data', 'resume.json'), 'utf8'))
 
-const { basics, metrics, work, projects, skills, languages } = resume
+const { basics, work, projects, skills, languages } = resume
 const featured = work.filter((w) => w.featured)
 const earlier = work.filter((w) => !w.featured)
 
@@ -46,8 +46,8 @@ const MAIN_TOOLS = ['Go', 'TypeScript', 'Next.js', 'PostgreSQL', 'Claude Code', 
 
 const icons = JSON.parse(fs.readFileSync(path.join(root, 'data', 'tech-icons.json'), 'utf8'))
 
-const SIZE = { body: 10, meta: 9.2, role: 12, heading: 11 }
-const GAP = 2.2 // extra space between the lines of a paragraph or bullet
+const SIZE = { body: 10.2, meta: 9.2, role: 12, heading: 11 }
+const GAP = 2.6 // extra space between the lines of a paragraph or bullet
 const TINT = '#EEF2F8'
 const WORD = 0.4 // Helvetica's kerning closes the gap before T, V and Y; this opens it again
 
@@ -297,21 +297,6 @@ function buildPdf() {
   })
   doc.y = contactTop + 2 * 16 + 4
   rule(SIGNAL)
-
-  /* numbers --------------------------------------------------------------- */
-  doc.y += 10
-  const cellW = (WIDTH - 3 * 8) / 4
-  const numbersTop = doc.y
-  metrics.forEach((m, i) => {
-    const x = left + i * (cellW + 8)
-    decoration(() => doc.roundedRect(x, numbersTop, cellW, 44, 5).fill(TINT))
-    tag('P', () => {
-      font('bold', 16, SIGNAL).text(m.figure, x + 10, numbersTop + 7, { width: cellW - 14 })
-      font('regular', 8.4, INK).text(m.label, x + 10, numbersTop + 27, { width: cellW - 12, lineBreak: false })
-    })
-  })
-  doc.x = left
-  doc.y = numbersTop + 44
 
   /* summary --------------------------------------------------------------- */
   heading('Summary')
