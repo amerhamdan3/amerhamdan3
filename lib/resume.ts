@@ -41,6 +41,8 @@ export type Work = {
   endYear: number
   featured: boolean
   url?: string
+  /** Square logo in public/, shown beside the role. */
+  logo?: string
   summary: string
   highlights: string[]
   keywords: string[]
@@ -53,6 +55,10 @@ export type Project = {
   period: string
   url?: string
   repoUrl?: string
+  logo?: string
+  /** Shorter name and text for the PDF cards. */
+  shortName?: string
+  short?: string
   description: string
   outcome: string
   highlights: string[]

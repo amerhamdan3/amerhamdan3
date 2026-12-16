@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Highlight from '@/components/Highlight'
 import { CV_FILE, CV_TXT_FILE, basics, formatPeriod, languages, projects, skills, work } from '@/lib/resume'
 
 export const metadata: Metadata = {
@@ -98,15 +99,23 @@ export default function CVPage() {
         <ol className="space-y-7">
           {work.map((role) => (
             <li key={role.id} className="break-inside-avoid">
-              <h3 className="font-display text-lg font-semibold">{role.position}</h3>
-              <p className="mt-1 font-mono text-xs text-slate">
-                {role.name} · {role.location} · {formatPeriod(role)}
-              </p>
+              <div className="flex items-center gap-3">
+                {role.logo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={role.logo} alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
+                )}
+                <div>
+                  <h3 className="font-display text-lg font-semibold">{role.position}</h3>
+                  <p className="mt-1 font-mono text-xs text-slate">
+                    {role.name} · {role.location} · {formatPeriod(role)}
+                  </p>
+                </div>
+              </div>
               <ul className="mt-3 space-y-1.5">
                 {role.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-3 text-[0.9375rem] leading-relaxed">
                     <span aria-hidden className="mt-[0.7em] h-px w-2.5 shrink-0 bg-signal" />
-                    <span>{highlight}</span>
+                    <Highlight text={highlight} />
                   </li>
                 ))}
               </ul>

@@ -23,7 +23,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public')
 const resume = JSON.parse(fs.readFileSync(path.join(root, 'data', 'resume.json'), 'utf8'))
 
-const { basics, work, projects, skills, languages } = resume
+const { basics, metrics, work, projects, skills, languages } = resume
 const featured = work.filter((w) => w.featured)
 const earlier = work.filter((w) => !w.featured)
 
@@ -36,18 +36,22 @@ const SIGNAL = '#36649C'
 const PDF_FILE = 'Amer-Hamdan-CV.pdf'
 const TXT_FILE = 'Amer-Hamdan-CV.txt'
 
-// Set for reading, not for cramming: the PDF runs to three pages. The site and
-// the text version carry every project and every bullet.
-const PROJECTS_IN_PDF = 3
-const EARLIER_BULLETS_IN_PDF = 1
-// By position, newest role first: the two newest in full, three points for the rest.
-const FEATURED_BULLETS_IN_PDF = [10, 8, 3, 3, 3, 2]
+// The PDF shows the main points; the site and the text version carry everything.
+const PROJECTS_IN_PDF = 4
+// By position, newest role first.
+const FEATURED_BULLETS_IN_PDF = [8, 6, 2, 2, 2, 2]
+// Tools shown with their logo under the summary. Each one is also written out in
+// Skills, because a logo is invisible to a parser.
+const MAIN_TOOLS = ['Go', 'TypeScript', 'Next.js', 'PostgreSQL', 'Claude Code', 'MCP', 'Gemini', 'Google Cloud']
 
-const SIZE = { body: 10.5, meta: 9.5, role: 12.5, heading: 11 }
-const GAP = 2.4 // extra space between the lines of a paragraph or bullet
+const icons = JSON.parse(fs.readFileSync(path.join(root, 'data', 'tech-icons.json'), 'utf8'))
+
+const SIZE = { body: 10, meta: 9.2, role: 12, heading: 11 }
+const GAP = 2.2 // extra space between the lines of a paragraph or bullet
+const TINT = '#EEF2F8'
 const WORD = 0.4 // Helvetica's kerning closes the gap before T, V and Y; this opens it again
 
-const PAGE = { size: 'A4', margin: 46 }
+const PAGE = { size: 'A4', margin: 44 }
 const WIDTH = 595.28 - PAGE.margin * 2
 const BOTTOM = 841.89 - PAGE.margin - 18 // leave room for the footer line
 
@@ -122,7 +126,7 @@ function buildPdf() {
   }
 
   const heading = (text) => {
-    doc.y += 15
+    doc.y += 13
     room(80)
     tag('H2', () =>
       font('bold', SIZE.heading, SIGNAL).text(text, left, doc.y, { width: WIDTH, wordSpacing: WORD })
@@ -137,47 +141,110 @@ function buildPdf() {
     tag('P', () => font('regular', SIZE.body).text(text, left, doc.y, bodyOptions()))
   }
 
-  const INDENT = 13
-  const bullets = (items) => {
+  /** "Label: text" bullets get a bold label, so the list can be scanned. */
+  const splitLabel = (text) => {
+    const m = /^([^:.]{2,24}): (.+)$/.exec(text)
+    return m ? [m[1], m[2]] : [null, text]
+  }
+
+  const tile = (file, x, y, size) =>
+    decoration(() => doc.image(path.join(publicDir, file), x, y, { width: size, height: size }))
+
+  /** Roles without a logo get their initial, in the same shape. */
+  const initial = (name, x, y, size) =>
+    decoration(() => {
+      doc.roundedRect(x, y, size, size, size * 0.18).fill(TINT)
+      font('bold', size * 0.5, SIGNAL).text(name[0], x, y + size * 0.28, {
+        width: size,
+        align: 'center',
+        lineBreak: false,
+      })
+    })
+
+  /** A row of small labels, each with the tool's logo when there is one. */
+  const chips = (names, x0, width, size = 8.6) => {
+    const h = size + 8
+    let x = x0
+    let y = doc.y
+    tag('P', () => {
+      names.forEach((name, i) => {
+        const icon = icons[name]
+        const iconW = icon ? size + 3 : 0
+        font('regular', size)
+        const w = doc.widthOfString(name) + iconW + 12
+        if (x + w > x0 + width) {
+          x = x0
+          y += h + 4
+        }
+        doc.roundedRect(x, y, w, h, 4).fill(TINT)
+        if (icon) {
+          doc.save().translate(x + 6, y + 4).scale(size / 24)
+          doc.path(icon.path).fill(icon.color).restore()
+        }
+        font('regular', size).text(name + (i < names.length - 1 ? ' ' : ''), x + 6 + iconW, y + 4.6, {
+          lineBreak: false,
+        })
+        x += w + 4.5
+      })
+    })
+    doc.x = left
+    doc.y = y + h
+  }
+
+  const INDENT = 12
+  const bullets = (items, x0 = left) => {
+    const width = WIDTH - (x0 - left) - INDENT
     const list = doc.struct('L')
     root.add(list)
     items.forEach((text) => {
-      const h = height(text, WIDTH - INDENT)
+      const [label, rest] = splitLabel(text)
+      const h = height(text + (label ? '  ' : ''), width)
       room(h)
       const y = doc.y
       const item = doc.struct('LI')
       list.add(item)
-      tag('Lbl', () => font('regular', SIZE.body, SIGNAL).text('•', left, y, { width: INDENT }), item)
+      tag('Lbl', () => font('regular', SIZE.body, SIGNAL).text('•', x0, y, { width: INDENT }), item)
       tag(
         'LBody',
-        () => font('regular', SIZE.body).text(text, left + INDENT, y, bodyOptions(WIDTH - INDENT)),
+        () => {
+          if (label) {
+            font('bold', SIZE.body).text(`${label}: `, x0 + INDENT, y, { ...bodyOptions(width), continued: true })
+            font('regular', SIZE.body).text(rest, bodyOptions(width))
+          } else font('regular', SIZE.body).text(text, x0 + INDENT, y, bodyOptions(width))
+        },
         item
       )
       item.end()
-      doc.y = y + h + 2
+      doc.y = Math.max(y + h, doc.y) + 1.5
     })
     list.end()
   }
 
-  const firstBullet = (w) => height(w.highlights[0], WIDTH - INDENT)
+  /** "Company  |  details" on one line, company in bold. */
+  const employer = (name, details, x, y, size) => {
+    font('bold', size, SIGNAL)
+    const w = doc.widthOfString(`${name} `, { wordSpacing: WORD })
+    doc.text(`${name} `, x, y, { lineBreak: false, wordSpacing: WORD })
+    font('regular', size, SLATE).text(`|  ${details}`, x + w + 3, y, { wordSpacing: WORD })
+  }
 
-  const role = (w, items, size) => {
-    room(42 + firstBullet(w))
+  const TILE = 34
+  const role = (w, items) => {
+    const x0 = left + TILE + 12
+    const width = WIDTH - TILE - 12
+    room(40 + height(w.highlights[0], width - INDENT))
+    const y = doc.y
+    if (w.logo) tile(w.logo, left, y, TILE)
+    else initial(w.name, left, y, TILE)
     tag('H3', () =>
-      font('bold', size).text(`${w.position}, ${w.name}`, left, doc.y, {
-        width: WIDTH,
-        wordSpacing: WORD,
-      })
+      font('bold', SIZE.role).text(w.position, x0, y, { width, wordSpacing: WORD })
     )
     doc.y += 2
-    tag('P', () =>
-      font('regular', SIZE.meta, SLATE).text(`${period(w)}  |  ${w.location}`, left, doc.y, {
-        width: WIDTH,
-        wordSpacing: WORD,
-      })
-    )
-    doc.y += 5
-    bullets(items)
+    tag('P', () => {
+      employer(w.name, `${period(w)}  |  ${w.location}`, x0, doc.y, SIZE.meta)
+    })
+    doc.y = Math.max(doc.y + 4, y + 32)
+    bullets(items, x0)
   }
 
   /* header ---------------------------------------------------------------- */
@@ -221,72 +288,112 @@ function buildPdf() {
   ]
   const contactTop = doc.y
   contacts.forEach(([label, value, link], i) => {
-    const x = left + (i % 2) * (WIDTH / 2)
-    const y = contactTop + Math.floor(i / 2) * 16
+    const x = left + (i % 3) * (WIDTH / 3)
+    const y = contactTop + Math.floor(i / 3) * 16
     tag('P', () => {
-      font('bold', SIZE.meta).text(`${label}: `, x, y, { continued: true, width: WIDTH / 2 })
+      font('bold', SIZE.meta).text(`${label}: `, x, y, { continued: true, width: WIDTH / 3 })
       font('regular', SIZE.meta, link ? SIGNAL : INK).text(value, { link: link ?? null })
     })
   })
-  doc.y = contactTop + 3 * 16 + 4
+  doc.y = contactTop + 2 * 16 + 4
   rule(SIGNAL)
+
+  /* numbers --------------------------------------------------------------- */
+  doc.y += 10
+  const cellW = (WIDTH - 3 * 8) / 4
+  const numbersTop = doc.y
+  metrics.forEach((m, i) => {
+    const x = left + i * (cellW + 8)
+    decoration(() => doc.roundedRect(x, numbersTop, cellW, 44, 5).fill(TINT))
+    tag('P', () => {
+      font('bold', 16, SIGNAL).text(m.figure, x + 10, numbersTop + 7, { width: cellW - 14 })
+      font('regular', 8.4, INK).text(m.label, x + 10, numbersTop + 27, { width: cellW - 12, lineBreak: false })
+    })
+  })
+  doc.x = left
+  doc.y = numbersTop + 44
 
   /* summary --------------------------------------------------------------- */
   heading('Summary')
   para(basics.summary)
+  doc.y += 8
+  chips(MAIN_TOOLS, left, WIDTH)
 
   /* experience ------------------------------------------------------------ */
   heading('Experience')
   featured.forEach((w, i) => {
-    if (i > 0) doc.y += 11
-    role(w, w.highlights.slice(0, FEATURED_BULLETS_IN_PDF[i] ?? 2), SIZE.role)
-  })
-
-  /* earlier experience ---------------------------------------------------- */
-  heading('Earlier experience')
-  earlier.forEach((w, i) => {
     if (i > 0) doc.y += 9
-    role(w, w.highlights.slice(0, EARLIER_BULLETS_IN_PDF), 11.5)
+    role(w, w.highlights.slice(0, FEATURED_BULLETS_IN_PDF[i] ?? 2))
   })
 
-  /* selected projects ----------------------------------------------------- */
+  /* selected projects: two cards to a row --------------------------------- */
   heading('Selected projects')
+  const cardW = (WIDTH - 12) / 2
+  const cardH = 96
   projects.slice(0, PROJECTS_IN_PDF).forEach((p, i) => {
-    if (i > 0) doc.y += 10
-    const stack = `Built with: ${p.keywords.join(', ')}`
-    room(34 + height(p.description) + height(stack))
+    if (i % 2 === 0) {
+      if (i > 0) doc.y += 10
+      room(cardH)
+    }
+    const y = doc.y
+    const x = left + (i % 2) * (cardW + 12)
+    decoration(() =>
+      doc.roundedRect(x, y, cardW, cardH, 6).lineWidth(0.8).strokeColor(RULE).stroke()
+    )
+    if (p.logo) tile(p.logo, x + 10, y + 10, 26)
     tag('H3', () =>
-      font('bold', 11.5).text(p.name, left, doc.y, {
-        width: WIDTH,
-        wordSpacing: WORD,
-        ...(p.url ? { link: p.url } : {}),
-      })
+      font('bold', 10.5).text(p.shortName ?? p.name, x + 44, y + 11, { width: cardW - 52, lineBreak: false, wordSpacing: WORD })
     )
-    doc.y += 2
-    const meta = [p.org === p.name ? null : p.org, p.period, p.outcome].filter(Boolean)
     tag('P', () =>
-      font('regular', SIZE.meta, SLATE).text(meta.join('  |  '), left, doc.y, {
-        width: WIDTH,
-        link: null,
+      font('regular', 8.6, SLATE).text(`${p.org}  |  ${p.period}`, x + 44, y + 25, { width: cardW - 52 })
+    )
+    tag('P', () =>
+      font('regular', 9.2).text(p.short ?? p.description, x + 10, y + 44, {
+        width: cardW - 20,
+        lineGap: 1.6,
         wordSpacing: WORD,
       })
     )
-    doc.y += 4
-    para(p.description)
-    tag('P', () =>
-      font('regular', SIZE.meta, SLATE).text(stack, left, doc.y, { width: WIDTH, lineGap: 2, wordSpacing: WORD })
-    )
+    doc.y = y + cardH - 23
+    chips(p.keywords.filter((k) => icons[k]).slice(0, 4), x + 10, cardW - 16, 7.8)
+    doc.y = i % 2 === 0 && i < PROJECTS_IN_PDF - 1 ? y : y + cardH
   })
+  doc.x = left
+
+  /* earlier experience: two to a row -------------------------------------- */
+  heading('Earlier experience')
+  const colW = (WIDTH - 16) / 2
+  const earlierH = 52
+  earlier.forEach((w, i) => {
+    if (i % 2 === 0) room(earlierH)
+    const y = doc.y
+    const x = left + (i % 2) * (colW + 16)
+    tag('H3', () =>
+      font('bold', 9.8).text(w.position, x, y, { width: colW, wordSpacing: WORD })
+    )
+    tag('P', () => {
+      employer(w.name, period(w), x, y + 13, 8.6)
+    })
+    tag('P', () =>
+      font('regular', 9).text(w.highlights[0], x, y + 25, { width: colW, lineGap: 1, wordSpacing: WORD })
+    )
+    doc.y = i % 2 === 0 && i < earlier.length - 1 ? y : y + earlierH
+  })
+  doc.x = left
+  doc.y -= 4
 
   /* skills ---------------------------------------------------------------- */
   heading('Skills')
   const row = (label, value) => {
-    room(height(`${label}: ${value}`) + 4)
+    const size = 9.4
+    const options = { width: WIDTH, lineGap: 1.6, wordSpacing: WORD }
+    font('regular', size)
+    room(doc.heightOfString(`${label}:  ${value}`, options) + 3)
     tag('P', () => {
-      font('bold', SIZE.body).text(`${label}: `, left, doc.y, { ...bodyOptions(), continued: true })
-      font('regular', SIZE.body).text(value, bodyOptions())
+      font('bold', size).text(`${label}: `, left, doc.y, { ...options, continued: true })
+      font('regular', size).text(value, options)
     })
-    doc.y += 4
+    doc.y += 2.5
   }
   skills.forEach((group) => row(group.name, group.keywords.join(', ')))
   row('Spoken languages', languages.map((l) => `${l.language} (${l.fluency})`).join(', '))

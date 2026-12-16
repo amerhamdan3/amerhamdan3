@@ -1,3 +1,4 @@
+import Highlight from '@/components/Highlight'
 import SectionHeader from '@/components/SectionHeader'
 import { CAREER_START, work, type Work as Role } from '@/lib/resume'
 
@@ -44,20 +45,28 @@ export default function Work() {
             <div className="relative md:border-l md:border-rule md:pl-10">
               <Tick />
 
-              <h3 className="font-display text-xl font-semibold tracking-[-0.015em] md:text-2xl">
-                {role.position}
-              </h3>
-              <p className="mt-2 font-mono text-xs text-slate">
-                {role.url ? (
-                  <a href={role.url} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-signal">
-                    {role.name}
-                  </a>
-                ) : (
-                  <span className="text-ink">{role.name}</span>
+              <div className="flex items-center gap-4">
+                {role.logo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={role.logo} alt="" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] shrink-0" />
                 )}
-                {' · '}
-                {role.location}
-              </p>
+                <div>
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.015em] md:text-2xl">
+                    {role.position}
+                  </h3>
+                  <p className="mt-1.5 font-mono text-xs text-slate">
+                    {role.url ? (
+                      <a href={role.url} className="text-ink underline decoration-rule underline-offset-4 hover:decoration-signal">
+                        {role.name}
+                      </a>
+                    ) : (
+                      <span className="text-ink">{role.name}</span>
+                    )}
+                    {' · '}
+                    {role.location}
+                  </p>
+                </div>
+              </div>
 
               <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-relaxed text-slate">
                 {role.summary}
@@ -67,7 +76,7 @@ export default function Work() {
                 {role.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-3.5 text-[0.9375rem] leading-relaxed">
                     <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-signal" />
-                    <span>{highlight}</span>
+                    <Highlight text={highlight} />
                   </li>
                 ))}
               </ul>
