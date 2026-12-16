@@ -1,6 +1,5 @@
 import Nav from '@/components/Nav'
 import Hero from '@/components/Hero'
-import Metrics from '@/components/Metrics'
 import Work from '@/components/Work'
 import Projects from '@/components/Projects'
 import Stack from '@/components/Stack'
@@ -14,7 +13,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Metrics />
 
         <section aria-label="Profile" className="mx-auto max-w-shell px-6 py-20 md:py-24">
           <div className="reveal grid gap-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-10">

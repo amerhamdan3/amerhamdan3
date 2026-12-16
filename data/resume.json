@@ -40,28 +40,6 @@
     "seoDescription": "Senior full-stack and AI platform engineer, tech lead in Istanbul. Ten years in Go, TypeScript and Next.js; LLM gateways, RAG, copilots and agents.",
     "cvSeoDescription": "Full CV of Amer Hamdan, senior full-stack and AI platform engineer and tech lead — LLM gateways, RAG, copilots, intelligence platforms. PDF and JSON."
   },
-  "metrics": [
-    {
-      "figure": "10",
-      "label": "Years building web products",
-      "note": "2016 — Present"
-    },
-    {
-      "figure": "+70%",
-      "label": "Faster site after a rebuild",
-      "note": "Multifaith Alliance, WordPress to Next.js"
-    },
-    {
-      "figure": "1,000+",
-      "label": "Users on my product Amenu",
-      "note": "Amenu, built solo"
-    },
-    {
-      "figure": "6",
-      "label": "AI providers in one gateway",
-      "note": "One Studio"
-    }
-  ],
   "work": [
     {
       "id": "one-studio",

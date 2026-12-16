@@ -28,8 +28,6 @@ export type Basics = {
   profiles: Profile[]
 }
 
-export type Metric = { figure: string; label: string; note: string }
-
 export type Work = {
   id: string
   position: string
@@ -70,7 +68,6 @@ export type Language = { language: string; fluency: string }
 
 export type Resume = {
   basics: Basics
-  metrics: Metric[]
   work: Work[]
   projects: Project[]
   skills: SkillGroup[]
@@ -79,7 +76,7 @@ export type Resume = {
 
 export const resume = data as Resume
 
-export const { basics, metrics, work, projects, skills, languages } = resume
+export const { basics, work, projects, skills, languages } = resume
 
 /** Where the downloadable CV lives. Regenerate with `npm run cv`. */
 export const CV_FILE = '/Amer-Hamdan-CV.pdf'
