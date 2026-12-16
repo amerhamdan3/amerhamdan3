@@ -77,7 +77,8 @@ lead the development of a news and social media intelligence platform for a gove
 **🚀 Lead Product Engineer — One Studio** · Istanbul (remote) · 2026 – present<br>
 Leading the development of a platform that collects news and social media posts for a government client
 and shows them in one Arabic and English dashboard, with AI summaries, daily briefings, and an assistant
-that answers questions.
+that answers questions. I also run a team of Claude Code agents that build and review in parallel, connected to
+our tools with MCP.
 
 **🏢 Senior Full-Stack Developer / Team Lead — ID8 Media** · Istanbul · 2023 – 2026<br>
 Led the development team on client websites, social media dashboards, and hiring platforms.

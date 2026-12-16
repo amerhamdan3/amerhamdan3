@@ -7,7 +7,7 @@
     "email": "amer.m.hamdan@gmail.com",
     "phone": "+90 553 327 11 00",
     "url": "https://amerhamdan.com",
-    "summary": "Full-stack engineer and team lead with ten years of experience building websites and web platforms for news, recruitment, e-commerce, and government clients. I work mainly with Go, TypeScript, Next.js, and PostgreSQL. At One Studio I lead the development of a news and social media intelligence platform for a government client, including its AI features: article summaries, daily briefings, and an assistant that answers questions from the platform's own data. Before that I led the development team at ID8 Media and rebuilt the website of Orient News. I use AI coding tools such as Claude Code every day.",
+    "summary": "Full-stack engineer and team lead with ten years of experience building websites and web platforms for news, recruitment, e-commerce, and government clients. I work mainly with Go, TypeScript, Next.js, and PostgreSQL. At One Studio I lead the development of a news and social media intelligence platform for a government client, including its AI features: article summaries, daily briefings, and an assistant that answers questions from the platform's own data. Before that I led the development team at ID8 Media and rebuilt the website of Orient News. I work with AI agents every day: I run several Claude Code agents in parallel, connect them to our tools with MCP, and review what they build.",
     "location": {
       "city": "Istanbul",
       "region": "Istanbul",
@@ -43,6 +43,9 @@
         "Lead the development of a platform that collects news and social media posts for a government client and shows them in one Arabic and English dashboard, with alerts, events, and profiles of people and organisations.",
         "Built the part that groups articles about the same topic, picks out the people, places, and events in them, and writes short summaries and daily briefings with AI.",
         "Built an AI assistant inside the platform. Users ask a question, attach a PDF if needed, and get an answer with links to the sources. An automatic check tests the quality of its answers.",
+        "Set up a team of AI coding agents (an agent swarm) with Claude Code. A lead agent splits the work, several agents build in parallel on separate branches, and another agent reviews each change before it is merged.",
+        "Added MCP tools so that AI agents can read and update the studio's systems, with sign-in and permission checks.",
+        "Built an agent that suggests useful open-source tools to each project every week, and another that checks bug fixes in a real browser.",
         "Worked with the team on a shared AI gateway that connects our products to OpenAI, Gemini, Anthropic, and other providers, and tracks the usage and cost of each one.",
         "Built an API that lets the client's other systems read and update the platform's data, with a check before anything is published and a way to undo it.",
         "Manage the servers and releases on Google Cloud with Terraform, including database changes.",
@@ -62,6 +65,8 @@
         "Built YOHO Works, a hiring platform where companies post jobs in several regions and candidates search and apply.",
         "Built Marasid, an Arabic and English publishing site where each language team manages its own content.",
         "Built bluHub: a public website, an admin panel, and a jobs portal that the client's staff update themselves.",
+        "Built the digital menu of Em Sherif Café Erbil in English, Kurdish, and Arabic with a small team of Claude agents, including one that names dishes from their photos.",
+        "Planned a social media product run by a team of AI agents: what each agent does, its limits, and where a person has to approve.",
         "Worked on Reson8, a media platform with client and admin panels and a live election results API."
       ]
     },
@@ -101,7 +106,7 @@
       "summary": "Led the team that rebuilt the website of a regional news agency.",
       "highlights": [
         "Led the launch of the new website, which increased user engagement by 30%.",
-        "Moved the newsroom system from old PHP code to Laravel while the team kept publishing. The site became about 30% faster.",
+        "Moved the newsroom system from old PHP code to Laravel while the team kept publishing, about 30% faster.",
         "Hired and led the development team, and set up code review and the release process.",
         "Planned the site's SEO and how its content is organised."
       ]
@@ -190,6 +195,28 @@
         "pgvector",
         "GraphQL",
         "Google Cloud"
+      ],
+      "entity": "One Studio",
+      "type": "application"
+    },
+    {
+      "name": "AI agent team for software development",
+      "description": "A setup where several Claude Code agents work on the same product at the same time. A lead agent gives each one a task, they build on separate branches, and a different agent reviews and tests the result. A person decides what goes live.",
+      "highlights": [
+        "Several agents working in parallel",
+        "A lead agent that writes the task and opens a worker for it",
+        "Separate agents for backend, interface, testing, and security",
+        "A review by another agent before every merge, then a check on the test site",
+        "Written rules for what agents may do alone and what needs approval",
+        "MCP connections to the tools the agents need"
+      ],
+      "keywords": [
+        "Claude Code",
+        "Agent swarms",
+        "MCP",
+        "Subagents",
+        "GitHub Actions",
+        "Playwright"
       ],
       "entity": "One Studio",
       "type": "application"
@@ -299,6 +326,26 @@
       ],
       "url": "https://mpasha.store/",
       "entity": "Independent",
+      "type": "application"
+    },
+    {
+      "name": "Em Sherif Café Erbil menu",
+      "description": "The digital menu of a café in Erbil, in English, Kurdish, and Arabic, built with a small team of Claude agents.",
+      "highlights": [
+        "Live menu in three languages",
+        "English, Kurdish, and Arabic, with right-to-left layouts",
+        "An agent that names dishes from their photos",
+        "Agents for development and review, each with its own role"
+      ],
+      "keywords": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Claude Code",
+        "Cloud Run"
+      ],
+      "url": "https://emsherif.id8media.com",
+      "entity": "ID8 Media",
       "type": "application"
     },
     {
@@ -510,15 +557,15 @@
     {
       "name": "AI",
       "keywords": [
+        "AI agents",
+        "Agent swarms and multi-agent workflows",
+        "MCP servers and tools",
         "OpenAI, Anthropic, and Gemini APIs",
-        "AI assistants and agents",
         "Document search (RAG)",
         "pgvector",
-        "MCP",
         "Prompt writing",
         "Answer quality testing",
         "Usage and cost tracking",
-        "Text classification",
         "OCR",
         "Translation"
       ]
@@ -526,7 +573,7 @@
     {
       "name": "AI coding tools",
       "keywords": [
-        "Claude Code",
+        "Claude Code (subagents, skills, hooks)",
         "Cursor",
         "OpenAI Codex",
         "Gemini CLI"
@@ -558,10 +605,7 @@
         "Tailwind CSS",
         "shadcn/ui",
         "Material UI",
-        "Responsive design",
-        "Bilingual EN/AR & RTL",
-        "Accessible layouts",
-        "UI/UX"
+        "Bilingual EN/AR & RTL"
       ]
     },
     {
@@ -599,10 +643,8 @@
         "Technical & on-page SEO",
         "Core Web Vitals",
         "Team leadership",
-        "Monorepos",
         "Multi-tenant architecture",
-        "Agile / Scrum",
-        "Jira, Trello, Slack"
+        "Agile / Scrum"
       ]
     }
   ],

@@ -2,7 +2,7 @@
 
 > Senior Full-Stack & AI Platform Engineer · Tech Lead. Based in Istanbul, Türkiye. Open to senior full-stack, AI platform, and tech lead roles — remote or Istanbul.
 
-Full-stack engineer and team lead with ten years of experience building websites and web platforms for news, recruitment, e-commerce, and government clients. I work mainly with Go, TypeScript, Next.js, and PostgreSQL. At One Studio I lead the development of a news and social media intelligence platform for a government client, including its AI features: article summaries, daily briefings, and an assistant that answers questions from the platform's own data. Before that I led the development team at ID8 Media and rebuilt the website of Orient News. I use AI coding tools such as Claude Code every day.
+Full-stack engineer and team lead with ten years of experience building websites and web platforms for news, recruitment, e-commerce, and government clients. I work mainly with Go, TypeScript, Next.js, and PostgreSQL. At One Studio I lead the development of a news and social media intelligence platform for a government client, including its AI features: article summaries, daily briefings, and an assistant that answers questions from the platform's own data. Before that I led the development team at ID8 Media and rebuilt the website of Orient News. I work with AI agents every day: I run several Claude Code agents in parallel, connect them to our tools with MCP, and review what they build.
 
 ## Contact
 - Email: amer.m.hamdan@gmail.com
@@ -26,13 +26,13 @@ Full-stack engineer and team lead with ten years of experience building websites
 
 ## Core skills
 - Languages: TypeScript, JavaScript, Go, PHP, Python, SQL, Java
-- AI: OpenAI, Anthropic, and Gemini APIs, AI assistants and agents, Document search (RAG), pgvector, MCP, Prompt writing, Answer quality testing, Usage and cost tracking, Text classification, OCR, Translation
-- AI coding tools: Claude Code, Cursor, OpenAI Codex, Gemini CLI
+- AI: AI agents, Agent swarms and multi-agent workflows, MCP servers and tools, OpenAI, Anthropic, and Gemini APIs, Document search (RAG), pgvector, Prompt writing, Answer quality testing, Usage and cost tracking, OCR, Translation
+- AI coding tools: Claude Code (subagents, skills, hooks), Cursor, OpenAI Codex, Gemini CLI
 - Backend: Node.js, Express.js, Go (Cobra), Laravel (PHP), Strapi, REST API design, GraphQL, WebSockets, NATS, Authentication, Role & permission systems, Caching
-- Frontend: React, Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Material UI, Responsive design, Bilingual EN/AR & RTL, Accessible layouts, UI/UX
+- Frontend: React, Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Material UI, Bilingual EN/AR & RTL
 - Data: PostgreSQL, MySQL, MongoDB, Firestore, Prisma ORM, pgvector, Schema design, Migrations
 - Cloud & DevOps: Google Cloud Run, Cloud Build, Cloud Scheduler, GKE / Kubernetes, Terraform, Docker, Nginx, PM2, Linux server management, CI/CD pipelines, Git & GitHub
-- Practice: Technical & on-page SEO, Core Web Vitals, Team leadership, Monorepos, Multi-tenant architecture, Agile / Scrum, Jira, Trello, Slack
+- Practice: Technical & on-page SEO, Core Web Vitals, Team leadership, Multi-tenant architecture, Agile / Scrum
 
 ## Languages
 - Arabic: Native
